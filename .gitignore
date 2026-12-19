@@ -1,0 +1,19 @@
+# 강의 슬라이드 (저작권은 강의 제작자에게 있어 올리지 않음)
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# 데이터셋, 학습 결과
+data/
+MNIST_data/
+*.pt
+*.pth
+
+# macOS, VS Code
+.DS_Store
+.vscode/

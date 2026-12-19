@@ -1,0 +1,120 @@
+# PyTorch 공부 기록
+
+대학원 준비로 [모두를 위한 딥러닝 시즌2 (PyTorch)](https://deeplearningzerotoall.github.io/season2/lec_pytorch.html)를 들으며 공부한 내용을 기록하는 저장소입니다.
+
+- **오답노트**: 강의마다 헷갈렸던 개념과 틀린 퀴즈 정리
+- **실습 코드**: VS Code로 직접 작성하며 추가 예정
+
+## PyTorch 설치
+
+### 1. 가상환경 만들기
+
+Python 3.11 이상이 필요합니다 (PyTorch 최신 안정 버전 기준).
+
+```bash
+# macOS / Linux
+python3 -m venv .venv
+source .venv/bin/activate
+
+# Windows PowerShell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+conda를 쓴다면:
+
+```bash
+conda create -n pytorch python=3.12 -y
+conda activate pytorch
+```
+
+### 2. PyTorch 설치
+
+```bash
+# macOS (Apple Silicon은 MPS 가속 포함)
+pip install torch torchvision
+
+# Windows / Linux, CPU만 사용
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+```
+
+NVIDIA GPU(CUDA)를 쓴다면 [공식 설치 페이지](https://pytorch.org/get-started/locally/)에서 OS와 CUDA 버전을 고르고, 나온 명령어를 그대로 실행합니다.
+
+### 3. 설치 확인
+
+```python
+import torch
+
+print(torch.__version__)
+print(torch.cuda.is_available())           # NVIDIA GPU
+print(torch.backends.mps.is_available())   # Apple Silicon GPU
+
+x = torch.rand(2, 3)
+print(x.shape)                             # torch.Size([2, 3])
+```
+
+VS Code에서는 `Cmd/Ctrl + Shift + P` → **Python: Select Interpreter**에서 위에서 만든 환경을 고릅니다.
+
+## 공부 기록
+
+| 날짜 | 공부한 내용 | 오답노트 |
+|---|---|---|
+| 2026-12-18 (금) | Lab-01 Tensor Manipulation 1, 2 | [Lab-01 텐서 조작](오답노트/Lab-01_텐서_조작.md) |
+| 2026-12-19 (토) | Lab-02 Linear Regression, Lab-03 Deeper Look at GD | [Lab-02 선형회귀](오답노트/Lab-02_선형회귀.md) |
+
+<!-- 새 기록은 위 표 맨 아래에 한 줄씩 추가
+| 2026-12-00 (요일) | Lab-00 제목 | [Lab-00 제목](오답노트/Lab-00_제목.md) |
+-->
+
+## 진도
+
+### PART 1. 머신러닝과 PyTorch 기초
+
+- [x] Lab-01-1 Tensor Manipulation 1
+- [x] Lab-01-2 Tensor Manipulation 2
+- [x] Lab-02 Linear Regression
+- [x] Lab-03 Deeper Look at GD
+- [ ] Lab-04-1 Multivariable Linear Regression
+- [ ] Lab-04-2 Loading Data
+- [ ] Lab-05 Logistic Regression
+- [ ] Lab-06 Softmax Classification
+
+### PART 2. 신경망
+
+- [ ] Lab-07-1 Tips
+- [ ] Lab-07-2 MNIST Introduction
+- [ ] Lab-08-1 Perceptron
+- [ ] Lab-08-2 Multi Layer Perceptron
+- [ ] Lab-09-1 ReLU
+- [ ] Lab-09-2 Weight Initialization
+- [ ] Lab-09-3 Dropout
+- [ ] Lab-09-4 Batch Normalization
+
+### PART 3. CNN
+
+- [ ] Lab-10-0 Convolution Neural Network Intro
+- [ ] Lab-10-1 Convolution
+- [ ] Lab-10-2 MNIST CNN
+- [ ] Lab-10-3 Visdom
+- [ ] Lab-10-4-1 ImageFolder 1
+- [ ] Lab-10-4-2 ImageFolder 2
+- [ ] Lab-10-5 Advanced CNN (VGG)
+- [ ] Lab-10-6-1 Advanced CNN (ResNet-1)
+- [ ] Lab-10-6-2 Advanced CNN (ResNet-2)
+- [ ] Lab-10-7 Next Step of CNN
+
+### PART 4. RNN
+
+- [ ] Lab-11-0 RNN Intro
+- [ ] Lab-11-1 RNN Basics
+- [ ] Lab-11-2 RNN hihello and charseq
+- [ ] Lab-11-3 Long Sequence
+- [ ] Lab-11-4 RNN Timeseries
+- [ ] Lab-11-5 RNN Seq2Seq
+- [ ] Lab-11-6 PackedSequence
+
+## 참고 자료
+
+- 강의: [모두를 위한 딥러닝 시즌2](https://deeplearningzerotoall.github.io/season2/lec_pytorch.html)
+- 강의 코드: [deeplearningzerotoall/PyTorch](https://github.com/deeplearningzerotoall/PyTorch)
+- [PyTorch 공식 문서](https://pytorch.org/docs/stable/index.html)
