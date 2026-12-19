@@ -2,8 +2,18 @@
 
 대학원 준비로 [모두를 위한 딥러닝 시즌2 (PyTorch)](https://deeplearningzerotoall.github.io/season2/lec_pytorch.html)를 들으며 공부한 내용을 기록하는 저장소입니다.
 
-- **오답노트**: 강의마다 헷갈렸던 개념과 틀린 퀴즈 정리
-- **실습 코드**: VS Code로 직접 작성하며 추가 예정
+강의 번호별 폴더에 오답노트와 실습 코드를 함께 모읍니다. Lab-01-1, Lab-01-2처럼 나뉜 강의도 `Lab01` 폴더 하나에 넣습니다.
+
+```text
+pytorch/
+├── Lab01/
+│   ├── README.md              # 오답노트 (헷갈렸던 개념, 틀린 퀴즈)
+│   └── tensor_manipulation.py # 실습 코드 (예시)
+├── Lab02/
+│   ├── README.md
+│   └── linear_regression.py
+└── ...
+```
 
 ## PyTorch 설치
 
@@ -57,14 +67,28 @@ VS Code에서는 `Cmd/Ctrl + Shift + P` → **Python: Select Interpreter**에서
 
 ## 공부 기록
 
-| 날짜 | 공부한 내용 | 오답노트 |
+| 날짜 | 공부한 내용 | 폴더 |
 |---|---|---|
-| 2026-12-18 (금) | Lab-01 Tensor Manipulation 1, 2 | [Lab-01 텐서 조작](오답노트/Lab-01_텐서_조작.md) |
-| 2026-12-19 (토) | Lab-02 Linear Regression, Lab-03 Deeper Look at GD | [Lab-02 선형회귀](오답노트/Lab-02_선형회귀.md) |
+| 2026-12-18 (금) | Lab-01 Tensor Manipulation 1, 2 | [Lab01](Lab01) |
+| 2026-12-19 (토) | Lab-02 Linear Regression, Lab-03 Deeper Look at GD | [Lab02](Lab02) |
 
 <!-- 새 기록은 위 표 맨 아래에 한 줄씩 추가
-| 2026-12-00 (요일) | Lab-00 제목 | [Lab-00 제목](오답노트/Lab-00_제목.md) |
+| 2026-12-00 (요일) | Lab-00 제목 | [Lab00](Lab00) |
 -->
+
+### 실습 코드 올리는 방법
+
+1. VS Code에서 해당 Lab 폴더에 파일을 만들어 실습합니다 (`.py`, `.ipynb` 모두 가능).
+2. 위 공부 기록 표에 한 줄을 추가하고, 아래 진도에서 끝낸 강의를 `[x]`로 바꿉니다.
+3. 터미널에서 커밋하고 올립니다.
+
+```bash
+git add Lab03 README.md
+git commit -m "Lab03 경사 하강법 실습"
+git push
+```
+
+데이터셋(`data/`, `MNIST_data/`)과 학습된 모델(`*.pt`, `*.pth`), 강의 PDF는 `.gitignore`에 있어서 올라가지 않습니다.
 
 ## 진도
 
