@@ -1,6 +1,50 @@
 # Lab-04 다변수 선형회귀 & 데이터 불러오기 오답노트
 
-## 🤔 공부하면서 헷갈렸던 개념
+> Lab-04-1 Multivariable Linear Regression, Lab-04-2 Loading Data · 실습 코드: [dataset_dataloader.ipynb](dataset_dataloader.ipynb)
+
+## Lab-04 전체 흐름
+
+```python
+# 1. Dataset: 데이터 개수와 i번째 데이터를 알려 주는 틀
+class CustomDataset(Dataset):
+    def __init__(self):
+        self.x_data = [[73, 80, 75], [93, 88, 93], [89, 91, 90],
+                       [96, 98, 100], [73, 66, 70]]
+        self.y_data = [[152], [185], [180], [196], [142]]
+    def __len__(self):
+        return len(self.x_data)            # 데이터 개수: 5
+    def __getitem__(self, idx):
+        x = torch.FloatTensor(self.x_data[idx])
+        y = torch.FloatTensor(self.y_data[idx])
+        return x, y                        # idx번째 데이터 하나
+
+dataset = CustomDataset()
+dataloader = DataLoader(dataset, batch_size=2, shuffle=True)
+
+# 2. 모델: nn.Linear가 W(3→1), b를 만들어 줌
+class MultivariateLinearRegressionModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.linear = nn.Linear(3, 1)      # 입력 3개, 출력 1개
+    def forward(self, x):
+        return self.linear(x)              # x @ W + b
+
+model = MultivariateLinearRegressionModel()
+optimizer = optim.SGD(model.parameters(), lr=1e-5)
+
+# 3. 학습: epoch마다 미니배치 단위로 업데이트
+for epoch in range(20):
+    for batch_idx, samples in enumerate(dataloader):
+        x_train, y_train = samples
+        prediction = model(x_train)                 # forward 자동 실행
+        cost = F.mse_loss(prediction, y_train)
+
+        optimizer.zero_grad()
+        cost.backward()
+        optimizer.step()
+```
+
+## 공부하면서 헷갈렸던 개념
 
 ### 1. nn.Module, F.mse_loss는 뭐 하는 건가?
 ```python
@@ -35,7 +79,7 @@ epoch 3: [E, A] [D, B] [C]
 - 이유: 모델이 데이터 순서를 외우지 않게 하려고
 - `shuffle=False`면 매번 [A, B] [C, D] [E]
 
-## 📝 틀린 퀴즈 2문제
+## 틀린 퀴즈 2문제
 
 ### Q1. (Lab04-1) nn.Module 모델의 optimizer 코드
 **문제 설정**
@@ -50,15 +94,15 @@ class MultivariateLinearRegressionModel(nn.Module):
 model = MultivariateLinearRegressionModel()
 optimizer = ???   # 맞는 코드는?
 ```
-① `optim.SGD([W, b], lr=1e-5)`
-② `optim.SGD(model.parameters(), lr=1e-5)`
-③ `optim.SGD(model, lr=1e-5)`
-④ `optim.SGD(model.forward, lr=1e-5)`
+- ① `optim.SGD([W, b], lr=1e-5)`
+- ② `optim.SGD(model.parameters(), lr=1e-5)`
+- ③ `optim.SGD(model, lr=1e-5)`
+- ④ `optim.SGD(model.forward, lr=1e-5)`
 
 **정답: ②**
 
 **이유**
-- optimizer는 **"고칠 값들의 목록"**을 받아야 함
+- optimizer는 "**고칠 값들의 목록**"을 받아야 함
 - Lab02~03처럼 W, b를 직접 만들면 `[W, b]`를 넘김
 - `nn.Linear`를 쓰면 W, b가 **모델 안에 숨어 있어서** 변수 이름이 없음
 - `model.parameters()`가 모델 안의 학습할 값(W, b)을 전부 모아서 넘겨 줌
@@ -87,6 +131,6 @@ dataloader = DataLoader(dataset, batch_size=2, shuffle=True)
 
 **응용:** epoch 20번이면 `optimizer.step()`은 3 × 20 = **60번** 실행 (배치마다 한 번씩 업데이트)
 
-## 🎯 남은 약점
+## 남은 약점
 - `nn.Linear`를 쓰면 W, b가 모델 안으로 들어간다는 것 → optimizer에는 `model.parameters()`
 - 배치 개수 계산 시 **마지막 자투리 배치**까지 세기
