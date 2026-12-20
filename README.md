@@ -71,7 +71,7 @@ VS Code에서는 `Cmd/Ctrl + Shift + P` → **Python: Select Interpreter**에서
 |---|---|---|
 | 2026-12-18 (금) | Lab-01 Tensor Manipulation 1, 2 | [Lab01](Lab01) |
 | 2026-12-19 (토) | Lab-02 Linear Regression, Lab-03 Deeper Look at GD | [Lab02](Lab02), [Lab03](Lab03) |
-| 2026-12-20 (일) | Lab-04 Multivariable Linear Regression, Loading Data | [Lab04](Lab04) |
+| 2026-12-20 (일) | Lab-04 Multivariable Linear Regression, Loading Data, Lab-05 Logistic Regression, Lab-06 Softmax Classification | [Lab04](Lab04), [Lab05](Lab05), [Lab06](Lab06) |
 
 <!-- 새 기록은 위 표 맨 아래에 한 줄씩 추가
 | 2026-12-00 (요일) | Lab-00 제목 | [Lab00](Lab00) |
@@ -101,8 +101,8 @@ git push
 - [x] Lab-03 Deeper Look at GD
 - [x] Lab-04-1 Multivariable Linear Regression
 - [x] Lab-04-2 Loading Data
-- [ ] Lab-05 Logistic Regression
-- [ ] Lab-06 Softmax Classification
+- [x] Lab-05 Logistic Regression
+- [x] Lab-06 Softmax Classification
 
 ### PART 2. 신경망
 
