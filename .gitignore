@@ -17,3 +17,7 @@ MNIST_data/
 # macOS, VS Code
 .DS_Store
 .vscode/
+
+cifar10/
+custom_data/
+MNIST_dta/
