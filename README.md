@@ -111,23 +111,23 @@ git push
 - [x] Lab-07-2 MNIST Introduction
 - [x] Lab-08-1 Perceptron
 - [x] Lab-08-2 Multi Layer Perceptron
-- [ ] Lab-09-1 ReLU
-- [ ] Lab-09-2 Weight Initialization
-- [ ] Lab-09-3 Dropout
-- [ ] Lab-09-4 Batch Normalization
+- [x] Lab-09-1 ReLU
+- [x] Lab-09-2 Weight Initialization
+- [x] Lab-09-3 Dropout
+- [x] Lab-09-4 Batch Normalization
 
 ### PART 3. CNN
 
-- [ ] Lab-10-0 Convolution Neural Network Intro
-- [ ] Lab-10-1 Convolution
-- [ ] Lab-10-2 MNIST CNN
-- [ ] Lab-10-3 Visdom
-- [ ] Lab-10-4-1 ImageFolder 1
-- [ ] Lab-10-4-2 ImageFolder 2
-- [ ] Lab-10-5 Advanced CNN (VGG)
-- [ ] Lab-10-6-1 Advanced CNN (ResNet-1)
-- [ ] Lab-10-6-2 Advanced CNN (ResNet-2)
-- [ ] Lab-10-7 Next Step of CNN
+- [x] Lab-10-0 Convolution Neural Network Intro
+- [x] Lab-10-1 Convolution
+- [x] Lab-10-2 MNIST CNN
+- [x] Lab-10-3 Visdom
+- [x] Lab-10-4-1 ImageFolder 1
+- [x] Lab-10-4-2 ImageFolder 2
+- [x] Lab-10-5 Advanced CNN (VGG)
+- [x] Lab-10-6-1 Advanced CNN (ResNet-1)
+- [x] Lab-10-6-2 Advanced CNN (ResNet-2)
+- [x] Lab-10-7 Next Step of CNN
 
 ### PART 4. RNN
 
